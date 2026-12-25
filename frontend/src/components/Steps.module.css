@@ -1,0 +1,63 @@
+.steps {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.steps li {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffffff;
+}
+
+.steps li:not(:last-child)::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  margin-right: 4px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.steps li:last-child {
+  flex: none;
+}
+
+.dot {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  font-size: 13px;
+}
+
+.steps .current,
+.steps .done {
+  color: #ffffff;
+}
+
+.current .dot,
+.done .dot {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #1d3fb8;
+}
+
+@media (max-width: 600px) {
+  .steps li:not(.current) {
+    font-size: 0;
+    gap: 0;
+  }
+
+  .steps li:not(:last-child)::after {
+    margin-left: 8px;
+  }
+}

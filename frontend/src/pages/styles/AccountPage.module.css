@@ -1,0 +1,38 @@
+.wrap {
+  max-width: 460px;
+}
+
+.form {
+  display: grid;
+  gap: 18px;
+  margin: 20px 0;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.show {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+  font-size: 15px;
+}
+
+.show input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--primary);
+}
+
+.small {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.inline {
+  text-decoration: underline;
+}

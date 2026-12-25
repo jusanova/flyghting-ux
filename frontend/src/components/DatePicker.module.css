@@ -1,0 +1,239 @@
+.wrapper {
+  position: relative;
+}
+
+/* Field box: small label on top, value below (matches AirportAutocomplete) */
+.trigger {
+  position: relative;
+  width: 100%;
+  height: 64px;
+  padding: 10px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  border-radius: var(--radius);
+  border: 1px solid var(--field-border);
+  background: var(--surface);
+  text-align: left;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.trigger:hover {
+  border-color: var(--text-muted);
+}
+
+.trigger:focus-visible,
+.triggerOpen {
+  outline: 2px solid var(--primary);
+  outline-offset: 0;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-ring);
+}
+
+.trigger.invalid {
+  border-color: var(--danger);
+}
+
+.day:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: -1px;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.value,
+.placeholder {
+  height: 24px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.placeholder {
+  color: var(--text-subtle);
+  font-weight: 500;
+}
+
+.loadingDot {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.popover {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  box-sizing: border-box;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.popoverRight {
+  left: auto;
+  right: 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.monthLabel {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.nav {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+  color: #1f2937;
+}
+
+.nav:hover:not(:disabled) {
+  background: #f3f4f6;
+}
+
+.nav:disabled {
+  color: #cbd2dc;
+  cursor: default;
+}
+
+.grid {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 2px;
+}
+
+.weekday {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-subtle);
+  padding: 4px 0;
+}
+
+.day {
+  width: 100%;
+  height: 42px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 14px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.day:hover:not([aria-disabled="true"]) {
+  background: var(--surface-muted);
+}
+
+.day[aria-disabled="true"] {
+  color: var(--text-subtle);
+  font-weight: 400;
+  cursor: not-allowed;
+}
+
+.hasFlight {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.today {
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+
+.footer {
+  min-height: 18px;
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.errorText {
+  color: var(--danger);
+}
+
+.retry {
+  display: block;
+  min-height: 44px;
+  margin: 4px auto 0;
+  padding: 0 16px;
+  border: 1px solid var(--primary);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.retry:hover {
+  background: var(--primary-soft);
+}
+
+.retry:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.hasFlight:hover:not([aria-disabled="true"]) {
+  background: #d9e3ff;
+}
+
+.selected,
+.selected:hover:not([aria-disabled="true"]) {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+@media (max-width: 560px) {
+  .popover {
+    left: 50%;
+    right: auto;
+    width: calc(100vw - 32px);
+    transform: translateX(-50%);
+  }
+}

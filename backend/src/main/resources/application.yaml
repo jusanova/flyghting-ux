@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: airline-reservation-system
+  config:
+    # Secrets live in .env (not in Git), see .env.example. Both paths work: started from the root or from backend/
+    import: "optional:file:.env[.properties],optional:file:../.env[.properties]"
+  datasource:
+    # Local-dev defaults match docker-compose.yml; override with environment variables elsewhere
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/airline-reservation-system}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:password}
+    driverClassName: org.postgresql.Driver
+  elasticsearch:
+    uris: ${ELASTICSEARCH_URL:http://localhost:9200}
+  jpa:
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  servlet:
+    session:
+      timeout: ${SESSION_TIMEOUT:30m}        # signed out after 30 minutes without activity
+      cookie:
+        http-only: true                      # JavaScript cannot read the session cookie
+        same-site: lax
+        secure: ${SESSION_COOKIE_SECURE:false} # set to true wherever the site runs on HTTPS
+
+app:
+  weather:
+    base-url: ${OPENWEATHER_BASE_URL:https://api.openweathermap.org}
+    api-key: ${OPENWEATHER_API_KEY:}
+  admin:                                     # first administrator, created on startup if both are set
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+
+# Unpaid (PENDING) bookings are canceled after this long and their seats released
+booking:
+  pending-ttl: PT30M
+  expiry-check-interval: PT1M
